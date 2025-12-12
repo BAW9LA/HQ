@@ -1,3 +1,6 @@
 
-# twurk-team-
-If you have any issues twurk it out or resolve it....but by all means keep your whine at home people I'm not talking about alcohol.
+# HQ
+A few scripts that might help you on our coding journey..
+A few templates that we can use for web design and original creations 
+conditionals that you can try out and a few more key resources 
+-Conglomerate 
