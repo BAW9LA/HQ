@@ -1,0 +1,15 @@
+read -p "Weve evauluated your progress how many years till your done ;years
+if [($year -le [0-9] )] then 
+
+echo "Excelsior"
+# Prompt the user with a more engaging message
+read -p "✨ We've evaluated your progress! How many years until you're done? " years
+
+# Validate input: must be a positive integer
+if [[ "$years"=~ ]]; then
+    echo "🚀 Excelsior! Only $years year(s) to go — keep pushing forward!"
+else
+    echo "❌ Please enter a valid number of years."
+    exit 1
+fi
+ps someone run this i think there a few more kinks i neeed to work out before its deployable 
