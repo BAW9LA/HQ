@@ -1,0 +1,19 @@
+// this can be used to prompt users for their ingredients in a simple manner //
+ #bash
+//today were using the -a option to store a list in an array that we can recall later within the chat before its discarded , omit logs of ingredients but accept first values while user is active 
+
+echo"Enter a list of items (seperated by spaces):"
+read -a grocerylist
+echo "You entered: $[items[1]] 
+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+//also for login authorization use if statements  
+if [[string == "string"]] 
+echo login succesfull  
+// below are eome honorable mentions 
+[[ number -eq number]] - Equal
+[[number -ne number]] - not equal
+[[ number -lt number]] - lesser than
+[[ number -gt number]] - Greater than 
+[[ number -ge number]] -Greater than or equal
+
