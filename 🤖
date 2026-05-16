@@ -1,0 +1,40 @@
+#SE/bin/bash
+
+# --- CONFIGURATION ---
+DB_NAME="bing.db"
+DB_USER="babu_Jenkins"
+# For MySQL, use: DB_PASS="your_password" (or use a ~/.my.cnf file)
+
+# Range boundaries (can be IDs, dates, or alphabetical ranges)
+START_RANGE="100"
+END_RANGE="175"
+
+# Output log file
+LOG_FILE="/var/log/db_string_output.log"
+TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
+
+echo "=== Run Started at $TIMESTAMP ===" >> "$LOG_FILE"
+
+# --- DATABASE QUERY ---
+# Option A: For PostgreSQL
+psql -U "$DB_USER" -d "$DB_NAME" -t -A -c \
+"SELECT string_column FROM target_table WHERE id BETWEEN '$START_RANGE' AND '$END_RANGE';" >> "$LOG_FILE" 2>&1
+
+# Option B: For MySQL (Uncomment if using MySQL)
+# mysql -u "$DB_USER" -p"$DB_PASS" -D "$DB_NAME" -N -e \
+# "SELECT string_column FROM target_table WHERE id BETWEEN '$START_RANGE' AND '$END_RANGE';" >> "$LOG_FILE" 2>&1
+
+echo "=== Run Ended ===" >> "$LOG_FILE"
+## original prompt:
+🐴:"cron function to output or print a range of strings from a DB at specified intervals of time"
+#This prompt was brought to you be sesoltions and resolved by google ai.
+
+,.,.,.,.,.,.,.,.## use a cron function to time it like a reminder 
+# This Runs the sequential fetch every hour
+cron -ut 0 * * * * sed -n '100,175p' /path/to/vault.txt >> /path/to/output.log
+##shuffled string from a range looks like this 
+shuf -i 100-175 -n 1 | xargs -I {} sed -n '{}p' vault.txt >> output.log
+##cron function runs twice a day at 12:OO!
+0 0,12 * * * /path/to/fetch_strings.sh
+##google says every monday morning we'll be the judge of that
+0 6 * * 1 /path/to/fetch_strings.sh
