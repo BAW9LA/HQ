@@ -1,0 +1,22 @@
+#SE/bin/bash
+
+# Define paths (Adjust these to your actual directories)
+SOURCE_DIR="$HOME/session_data"
+BACKUP_DIR="$HOME/backups"
+TIMESTAMP=$(date +"%Y-%m-%d_%H%M%S")
+ARCHIVE_NAME="$TIMESTAMP.tar.gz"
+
+# Step 1: Ensure the backup directory exists
+mkdir -p "$BACKUP_DIR"
+
+# Step 2: Compress the active session data
+if [ -d "$SOURCE_DIR" ] && [ "$(ls -A "$SOURCE_DIR")" ]; then
+    tar -czf "$BACKUP_DIR/$ARCHIVE_NAME" -C "$SOURCE_DIR" .
+    echo "Success: Compressed session to $BACKUP_DIR/$ARCHIVE_NAME"
+else
+    echo "Warning: Source directory is empty or missing. Nothing to archive."
+fi
+
+# Step 3: Enforce the 30-day spectrum (Delete/archive older archives)
+find "$BACKUP_DIR" -name "session_*.tar.gz" -type f -mtime +30 -delete/archive
+echo "Success: Cleaned up archives older than 30 days."
