@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gotta Love Burgers - Landing Page</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d62828; /* burger red */
+    }
+
+    nav .nav-links {
+      display: flex;
+    }
+
+    nav .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    nav .nav-links a:hover {
+      color: #d62828;
+    }
+
+    /* Hamburger Menu */
+    .burger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .burger div {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 50px;
+        right: 15px;
+        background: white;
+        flex-direction: column;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+
+      .nav-links a {
+        margin: 10px 0;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #d62828, #f77f00);
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: white;
+      color: #333;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Features */
+    .features {
+      background: #f9f9f9;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* About */
+    .about {
+      background: #fff;
+    }
+
+    /* Contact */
+    .contact {
+      background: #333;
+      color: white;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .contact button {
+      padding: 12px;
+      border: none;
+      background: #d62828;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* Spacer to prevent nav overlap */
+    .spacer {
+      height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">🍔 Gotta Love Burgers</div>
+    <div class="nav-links" id="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#features">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="burger" id="burger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <h1>Welcome to Gotta Love Burgers</h1>
+    <p>Where every bite is a story worth telling.</p>
+    <button>Order Now</button>
+  </section>
+
+  <div class="spacer"></div>
+
+  <!-- Features (Menu Showcase) -->
+  <section id="features" class="features">
+    <div class="feature">
+      <h2>Classic Burger</h2>
+      <p>Juicy beef, fresh lettuce, and our special sauce.</p>
+    </div>
+    <div class="feature">
+      <h2>Cheese Overload</h2>
+      <p>A cheese lover’s dream with triple layers of cheddar.</p>
+    </div>
+    <div class="feature">
+      <h2>Veggie Delight</h2>
+      <p>Wholesome veggies packed in a flavorful patty.</p>
+    </div>
+    <div class="feature">
+      <h2>Spicy Inferno</h2>
+      <p>For the brave hearts who like it hot and fiery.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      Gotta Love Burgers started as a small food truck and has grown into 
+      a community favorite. We are passionate about serving mouthwatering 
+      burgers made with love and fresh ingredients.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <script>
+    // Toggle hamburger menu
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('nav-links');
+
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
